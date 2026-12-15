@@ -1,214 +1,509 @@
 <!doctype html>
-<html lang="en" data-palette="amber">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yury Sergeev · New Grad Software Engineer</title>
-  <meta name="description" content="Yury Sergeev, Kent State Computer Science, graduating December 2026. Software that talks to hardware: sensor networks, CAN bus telemetry, and data pipelines.">
-  <meta name="theme-color" content="#0e0f11">
+  <title>Yury Sergeev · Software Engineer</title>
+  <meta name="description" content="Yury Sergeev, Kent State Computer Science, graduating December 2026. Software that talks to hardware: Azure-hosted web apps, data mining, sensor networks, and CAN bus telemetry.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Restore Sport mode before first paint, so the page doesn't flash white
+    try { if (localStorage.getItem('mode') === 'sport') document.documentElement.dataset.mode = 'sport'; } catch (e) {}
+  </script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <div class="layout">
-    <header class="sidebar">
-      <div>
-        <h1 class="name"><a href="/">Yury Sergeev</a></h1>
-        <p class="role">New Grad Software Engineer</p>
-        <p class="tagline">I build software that talks to hardware, and I check the data before anyone trusts it.</p>
-        <p class="status"><span class="status-dot" aria-hidden="true"></span>Graduating Dec 2026 · Open to roles in Northeast Ohio</p>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner wrap">
+      <a class="brand" href="#top">Yury Sergeev</a>
+      <nav class="nav" id="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+      <!-- Gear selector, seen from the driver's seat (windshield at the top): a D/S indicator in a
+           rounded outline on the left, and the knob with its release button facing forward.
+           D (Drive) is the standard look; pull the knob back to S (Sport). -->
+      <button class="shifter" type="button" aria-pressed="false" aria-label="Sport mode" title="Shift to Sport">
+        <span class="gear-gate" aria-hidden="true">
+          <span class="gear" data-gear="D">D</span>
+          <span class="gear" data-gear="S">S</span>
+        </span>
+        <svg class="lever" viewBox="0 0 44 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lever-trim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2f2f2"/>
+              <stop offset="0.35" stop-color="#7a7a7a"/>
+              <stop offset="0.62" stop-color="#d8d8d8"/>
+              <stop offset="1" stop-color="#4a4a4a"/>
+            </linearGradient>
+            <radialGradient id="lever-boot" cx="0.5" cy="0.48" r="0.62">
+              <stop offset="0" stop-color="#6a6a6a"/>
+              <stop offset="0.6" stop-color="#4a4a4a"/>
+              <stop offset="1" stop-color="#2c2c2c"/>
+            </radialGradient>
+            <!-- perforated leather: staggered rows of small holes -->
+            <pattern id="lever-perf" width="2.6" height="2.3" patternUnits="userSpaceOnUse">
+              <circle cx="0.65" cy="0.575" r="0.5"/>
+              <circle cx="1.95" cy="1.725" r="0.5"/>
+            </pattern>
+            <radialGradient id="lever-knob" cx="0.42" cy="0.36" r="0.72">
+              <stop offset="0" stop-color="#4e4e4e"/>
+              <stop offset="0.45" stop-color="#1f1f1f"/>
+              <stop offset="1" stop-color="#070707"/>
+            </radialGradient>
+            <radialGradient id="lever-shine" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.42"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="lever-button" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6f6f6"/>
+              <stop offset="0.5" stop-color="#9c9c9c"/>
+              <stop offset="1" stop-color="#383838"/>
+            </linearGradient>
+          </defs>
+          <!-- console trim and the leather boot inside it -->
+          <rect class="lever-frame" x="3" y="2" width="38" height="60" rx="10"/>
+          <rect class="lever-boot" x="6" y="5" width="32" height="54" rx="7.5"/>
+          <rect class="lever-glow" x="6.6" y="5.6" width="30.8" height="52.8" rx="7"/>
+          <path class="lever-folds" d="M9.6 9.6 L15.2 16.4 M34.4 9.6 L28.8 16.4 M9.6 54.4 L15.2 47.4 M34.4 54.4 L28.8 47.4 M7.4 31.6 H11.8 M36.6 31.6 H32.2"/>
+          <path class="lever-folds-lit" d="M10.6 9.1 L16.1 15.8 M33.4 9.1 L27.9 15.8 M10.6 54.9 L16.1 48 M33.4 54.9 L27.9 48 M7.4 30.6 H11.8 M36.6 30.6 H32.2"/>
+          <!-- the knob: release button at the front, facing the windshield -->
+          <g class="lever-knob-group">
+            <ellipse class="lever-shadow" cx="22" cy="27.6" rx="13" ry="17"/>
+            <rect class="lever-button" x="16.9" y="6.4" width="10.2" height="6.2" rx="2.4"/>
+            <path class="lever-knob" d="M22 10 C28.4 10 31.9 13.4 32.2 19 L33.4 33.4 C33.8 38.8 29.6 42.4 22 42.4 C14.4 42.4 10.2 38.8 10.6 33.4 L11.8 19 C12.1 13.4 15.6 10 22 10 Z"/>
+            <path class="lever-edge" d="M22 10 C28.4 10 31.9 13.4 32.2 19 L33.4 33.4 C33.8 38.8 29.6 42.4 22 42.4 C14.4 42.4 10.2 38.8 10.6 33.4 L11.8 19 C12.1 13.4 15.6 10 22 10 Z"/>
+            <path class="lever-perf" d="M22 12.7 C26.9 12.7 29.4 15.3 29.6 19.4 L30.7 33 C31 36.9 27.9 39.7 22 39.7 C16.1 39.7 13 36.9 13.3 33 L14.4 19.4 C14.6 15.3 17.1 12.7 22 12.7 Z"/>
+            <path class="lever-stitch" d="M22 12.7 C26.9 12.7 29.4 15.3 29.6 19.4 L30.7 33 C31 36.9 27.9 39.7 22 39.7 C16.1 39.7 13 36.9 13.3 33 L14.4 19.4 C14.6 15.3 17.1 12.7 22 12.7 Z"/>
+            <ellipse class="lever-shine" cx="19" cy="21.6" rx="5.4" ry="7.4"/>
+            <path class="lever-button-lit" d="M18.8 7.7 H25.2"/>
+          </g>
+        </svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-text">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Shift lights: sweep across the top when shifting into Sport -->
+  <div class="shift-lights" aria-hidden="true">
+    <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+    <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+    <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+  </div>
+
+  <main id="content">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <figure class="hero-media media" role="img" aria-label="An oscilloscope-style trace of one CAN bus frame, ID 7E8, whose highlighted bytes 1A F8 decode to 1726 rpm">
+        <!-- Photo slot: replace this <svg> with <img src="img/hero.jpg" alt=""> to use a photo -->
+        <svg class="trace draw" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <g class="trace-fields">
+            <path d="M72 52V44H238V52M242 52V44H278V52M282 52V44H958V52M962 52V44H1118V52M1122 52V44H1208V52"/>
+            <text x="72" y="34">ID 7E8</text>
+            <text x="242" y="34">DLC</text>
+            <text x="282" y="34">DATA&#8195;04 41 0C <tspan class="trace-accent">1A F8</tspan> AA AA AA</text>
+            <text x="962" y="34">CRC 0AB9</text>
+            <text x="1122" y="34">ACK · EOF</text>
+            <text x="1232" y="104">CAN_H</text>
+            <text x="1232" y="140">CAN_L</text>
+          </g>
+          <path class="trace-l" pathLength="1" d="M0 120H70V160H80V120H130V160H140V120H150V160H160V120H170V160H220V120H230V160H240V120H250V160H300V120H310V160H340V120H350V160H380V120H390V160H440V120H460V160H500V120H520V160H570V120H600V160H610V120H620V160H630V120H680V160H720V120H730V160H740V120H750V160H760V120H770V160H780V120H790V160H800V120H810V160H820V120H830V160H840V120H850V160H860V120H870V160H880V120H890V160H900V120H910V160H920V120H930V160H940V120H950V160H990V120H1000V160H1010V120H1020V160H1030V120H1040V160H1050V120H1080V160H1100V120H1120V160H1130V120H1440"/>
+          <path class="trace-h" pathLength="1" d="M0 112H70V72H80V112H130V72H140V112H150V72H160V112H170V72H220V112H230V72H240V112H250V72H300V112H310V72H340V112H350V72H380V112H390V72H440V112H460V72H500V112H520V72H570V112H600V72H610V112H620V72H630V112H680V72H720V112H730V72H740V112H750V72H760V112H770V72H780V112H790V72H800V112H810V72H820V112H830V72H840V112H850V72H860V112H870V72H880V112H890V72H900V112H910V72H920V112H930V72H940V112H950V72H990V112H1000V72H1010V112H1020V72H1030V112H1040V72H1050V112H1080V72H1100V112H1120V72H1130V112H1440"/>
+          <path class="trace-hl" pathLength="1" d="M540 72H570V112H600V72H610V112H620V72H630V112H680V72H720"/>
+          <!-- Sport mode only: a red pulse that keeps running along CAN_H -->
+          <path class="trace-run" pathLength="1" d="M0 112H70V72H80V112H130V72H140V112H150V72H160V112H170V72H220V112H230V72H240V112H250V72H300V112H310V72H340V112H350V72H380V112H390V72H440V112H460V72H500V112H520V72H570V112H600V72H610V112H620V72H630V112H680V72H720V112H730V72H740V112H750V72H760V112H770V72H780V112H790V72H800V112H810V72H820V112H830V72H840V112H850V72H860V112H870V72H880V112H890V72H900V112H910V72H920V112H930V72H940V112H950V72H990V112H1000V72H1010V112H1020V72H1030V112H1040V72H1050V112H1080V72H1100V112H1120V72H1130V112H1440"/>
+          <path class="trace-bracket" d="M542 176V184H718V176"/>
+          <text class="trace-note" x="630" y="204" text-anchor="middle">(256·0x1A + 0xF8) / 4 = 1726 rpm</text>
+        </svg>
+      </figure>
+
+      <div class="hero-inner wrap">
+        <h1 class="eyebrow" id="hero-name">Yury Sergeev <span class="eyebrow-sep">·</span> Software engineer</h1>
+        <p class="hero-title">Engineered to be trusted.</p>
+        <p class="hero-sub">Web apps, data pipelines, and embedded systems, built with care and tested before they ship.</p>
         <p class="print-only">yu.m.sergeev@gmail.com · github.com/YurySergeev · linkedin.com/in/sergeev-yury-maksimovich</p>
-
-        <nav class="nav" aria-label="Sections">
-          <ul>
-            <li><a href="#about"><span class="nav-line" aria-hidden="true"></span><span class="nav-text">About</span></a></li>
-            <li><a href="#projects"><span class="nav-line" aria-hidden="true"></span><span class="nav-text">Projects</span></a></li>
-            <li><a href="#experience"><span class="nav-line" aria-hidden="true"></span><span class="nav-text">Experience</span></a></li>
-          </ul>
-        </nav>
+        <div class="hero-actions">
+          <a class="btn btn--light" href="#projects">
+            View projects
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn--outline-light" href="resume.pdf" target="_blank" rel="noopener">
+            Résumé<span class="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Graduating Dec 2026 · Open to entry-level CS roles</p>
       </div>
+    </section>
 
-      <ul class="socials" aria-label="Links">
-        <li>
-          <a href="https://github.com/YurySergeev" target="_blank" rel="noreferrer noopener" aria-label="GitHub (opens in a new tab)" title="GitHub">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/sergeev-yury-maksimovich" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 2.5h16A1.5 1.5 0 0 1 21.5 4v16a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 20V4A1.5 1.5 0 0 1 4 2.5Zm3.9 7.4H5.7v8.4h2.2V9.9ZM6.8 5.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm3.5 4.3v8.4h2.2v-4.4c0-1.2.6-2.1 1.7-2.1 1 0 1.5.7 1.5 2v4.5h2.2v-4.9c0-2.3-1.2-3.7-3.2-3.7-1.1 0-1.8.5-2.2 1.1v-.9h-2.2Z"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:yu.m.sergeev@gmail.com" aria-label="Email" title="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg>
-          </a>
-        </li>
-        <li>
-          <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé PDF (opens in a new tab)" title="Résumé">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></svg>
-          </a>
-        </li>
-      </ul>
-    </header>
+    <!-- ============ About ============ -->
+    <section class="section section--white" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="section-label" id="about-title">About</h2>
 
-    <main id="content" class="content">
-      <section id="about" class="section" aria-label="About me">
-        <div class="section-heading"><h2>About</h2></div>
-        <p>
-          I'm a Computer Science student at <a class="inline-link" href="https://www.kent.edu" target="_blank" rel="noreferrer noopener">Kent State University</a>
-          (Data Engineering concentration, minor in Russian), graduating in December 2026. The work I enjoy most sits where
-          code meets physical equipment: getting readings off a device, moving them reliably into a database, and
-          <span class="em">proving they're correct</span> before anyone builds a report on top of them.
-        </p>
-        <p>
-          As team lead for a sensor network deployed with Kent State's Department of Agriculture, I designed the pipeline from
-          Raspberry Pi Pico nodes to a Linux collection server and ran the team on sprints with code review and CI. On my own
-          time I'm building <span class="em">CarPi</span>, a Raspberry Pi that logs engine data from my car's CAN bus.
-        </p>
-        <p>
-          I also know operations first-hand: four years at a warehouse that tracks roughly 150,000 boxes, and a summer deploying
-          IT infrastructure across Cleveland's public schools. I'm looking for an entry-level software engineering, test
-          automation, or data role in Northeast Ohio. I'm fluent in English and Russian.
-        </p>
-      </section>
+        <div class="about-grid">
+          <p class="statement" data-reveal>Where code meets physical equipment.</p>
+          <div class="prose" data-reveal>
+            <p>
+              I'm a Computer Science student at <a class="inline-link" href="https://www.kent.edu" target="_blank" rel="noreferrer noopener">Kent State University<span class="sr-only"> (opens in a new tab)</span></a>
+              (Data Engineering concentration, minor in Russian), graduating in December 2026. The work I enjoy most sits where
+              code meets physical equipment: getting readings off a device, moving them reliably into a database, and
+              <strong>proving they're correct</strong> before anyone builds a report on top of them.
+            </p>
+            <p>
+              This fall I built a <a class="inline-link" href="#project-capstone">tutor-observation platform</a> for Kent State's
+              Academic Success Center as my capstone, and analyzed nine years of science-center survey data for
+              <a class="inline-link" href="#project-glsc">Great Lakes Science Center</a> in Data Mining. I also led the student team
+              building a greenhouse monitoring system for the Department of Agriculture, and on my own time I'm building
+              <strong>CarPi</strong>, a Raspberry Pi that logs engine data from my car's CAN bus.
+            </p>
+            <p>
+              I also know operations first-hand: four years at a warehouse that tracks roughly 150,000 boxes, and a summer deploying
+              IT infrastructure across Cleveland's public schools. I'm looking for an entry-level computer science role, whether
+              that's software engineering, data, embedded systems, or test automation. I'm fluent in English and Russian.
+            </p>
+          </div>
+        </div>
 
-      <section id="projects" class="section" aria-label="Selected projects">
-        <div class="section-heading"><h2>Projects</h2></div>
-        <ul class="card-list">
-          <li class="card card--project">
-            <div class="card-body">
-              <h3 class="card-title">Horticultural Environmental Monitoring System</h3>
-              <p class="card-sub">Team lead · Kent State Department of Agriculture</p>
-              <p>
-                A distributed temperature and humidity sensor network for horticultural research. I led the student team and
-                designed the data path: Raspberry Pi Pico nodes report to a Linux collection server that stores and aggregates
-                readings in a relational database. We shipped on schedule using sprints, GitHub code review, and CI on every pull
-                request. I'm staying on as stakeholder for the year-two rewrite.
-              </p>
-              <ul class="tags" aria-label="Technologies used">
-                <li>Python</li><li>C</li><li>SQL</li><li>Raspberry Pi Pico</li><li>Linux</li><li>GitHub Actions</li>
-              </ul>
-            </div>
-            <figure class="card-thumb">
-              <svg viewBox="0 0 200 120" role="img" aria-label="Diagram: three sensor nodes send readings to a Linux server, which writes to a SQL database">
-                <g class="t-line">
-                  <rect x="12" y="12" width="42" height="24" rx="4"/>
-                  <rect x="12" y="48" width="42" height="24" rx="4"/>
-                  <rect x="12" y="84" width="42" height="24" rx="4"/>
-                  <rect x="84" y="40" width="46" height="40" rx="4"/>
-                  <path d="M152 44c0-5 36-5 36 0v32c0 5-36 5-36 0Z"/>
-                  <path d="M152 44c0 5 36 5 36 0"/>
+        <dl class="specs" data-reveal>
+          <div class="spec"><dt>Science centers linked across 9 survey years</dt><dd>402</dd></div>
+          <div class="spec"><dt>Automated tests on the capstone app</dt><dd>440+</dd></div>
+          <div class="spec"><dt>CAN polling rate, approx.</dt><dd>8&nbsp;Hz</dd></div>
+          <div class="spec"><dt>Boxes tracked in warehouse ops</dt><dd>150,000</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="section section--gray" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 class="section-label" id="projects-title">Projects</h2>
+
+        <ol class="projects">
+          <!-- 01 · Capstone -->
+          <li class="project" id="project-capstone" data-reveal>
+            <figure class="media project-media">
+              <!-- Photo slot: replace this <svg> with <img src="img/capstone.jpg" alt="..."> -->
+              <svg class="drawing draw" viewBox="0 0 320 200" role="img" aria-label="Diagram: a semester timeline with observation 1 and observation 2 at least 14 days apart, above a roster of tutors with two, one, or no observations done">
+                <g class="d-label"><text x="16" y="20">SEMESTER</text></g>
+                <path class="d-line" pathLength="1" d="M16 50H304"/>
+                <path class="d-scale" d="M16 46v8M36 46v8M56 46v8M96 46v8M116 46v8M136 46v8M156 46v8M176 46v8M216 46v8M236 46v8M256 46v8M276 46v8M296 46v8"/>
+                <g class="d-fill">
+                  <rect x="72" y="45" width="10" height="10"/>
+                  <rect x="192" y="45" width="10" height="10"/>
                 </g>
-                <g class="t-accent">
-                  <path d="M54 24c16 0 14 28 30 30"/>
-                  <path d="M54 60h30"/>
-                  <path d="M54 96c16 0 14-28 30-30"/>
-                  <path d="M130 60h22"/>
+                <g class="d-label">
+                  <text x="77" y="38" text-anchor="middle">OBS 1</text>
+                  <text x="197" y="38" text-anchor="middle">OBS 2</text>
                 </g>
-                <g class="t-dot">
-                  <circle cx="70" cy="37" r="2.5"/><circle cx="68" cy="60" r="2.5"/><circle cx="71" cy="83" r="2.5"/><circle cx="141" cy="60" r="2.5"/>
+                <path class="d-accent" pathLength="1" d="M77 64v10M197 64v10M77 69H197"/>
+                <text class="d-label d-label--accent" x="137" y="86" text-anchor="middle">≥ 14 DAYS APART</text>
+                <path class="d-scale" d="M16 124H304M16 150H304"/>
+                <g class="d-label d-label--small">
+                  <text x="119" y="104" text-anchor="middle">1</text>
+                  <text x="145" y="104" text-anchor="middle">2</text>
                 </g>
-                <g class="t-label">
-                  <text x="33" y="27" text-anchor="middle">pico</text>
-                  <text x="33" y="63" text-anchor="middle">pico</text>
-                  <text x="33" y="99" text-anchor="middle">pico</text>
-                  <text x="107" y="63" text-anchor="middle">linux</text>
-                  <text x="170" y="66" text-anchor="middle">sql</text>
+                <g class="d-label">
+                  <text x="16" y="120">TUTOR A</text>
+                  <text x="16" y="146">TUTOR B</text>
+                  <text x="16" y="172">TUTOR C</text>
+                  <text x="304" y="120" text-anchor="end">2 OF 2</text>
+                  <text x="304" y="146" text-anchor="end">1 OF 2</text>
+                  <text x="304" y="172" text-anchor="end">0 OF 2</text>
+                </g>
+                <g class="d-fill">
+                  <rect x="110" y="109" width="18" height="12"/>
+                  <rect x="136" y="109" width="18" height="12"/>
+                  <rect x="110" y="135" width="18" height="12"/>
+                </g>
+                <g class="d-line">
+                  <rect x="136" y="135" width="18" height="12"/>
+                  <rect x="110" y="161" width="18" height="12"/>
+                  <rect x="136" y="161" width="18" height="12"/>
                 </g>
               </svg>
+              <figcaption class="media-caption">Fig. 01 · Two observations, 14+ days apart</figcaption>
             </figure>
+            <div class="project-body">
+              <p class="project-index" aria-hidden="true">01</p>
+              <h3 class="project-title">Tutoring Observation Platform</h3>
+              <p class="project-sub">Capstone · Kent State Academic Success Center · Aug – Dec 2026</p>
+              <p>
+                A web app that replaces the Academic Success Center's Excel workbook for tutor observations. Program assistants
+                claim real tutoring appointments to observe, fill in the observation form, and track every tutor toward two
+                completed observations per semester, at least 14 days apart. We gathered requirements in stakeholder interviews
+                and reworked features after each stakeholder demo.
+              </p>
+              <p>
+                On a four-person team I owned the database migrations, scheduling, and hosting: a Docker image built by GitHub
+                Actions and deployed to Azure Container Apps with Azure SQL. I wrote much of the 440+ test xUnit suite and led
+                code review, authoring 76 of the team's 111 commits.
+              </p>
+              <ul class="tags" aria-label="Technologies used">
+                <li>C#</li><li>Blazor</li><li>EF Core</li><li>SQL Server</li><li>Azure</li><li>Docker</li><li>GitHub Actions</li><li>xUnit</li>
+              </ul>
+            </div>
           </li>
 
-          <li class="card card--project">
-            <div class="card-body">
-              <h3 class="card-title">CarPi: CAN Bus Telemetry</h3>
-              <p class="card-sub">Personal project · <span class="badge">In progress</span></p>
+          <!-- 02 · Great Lakes Science Center -->
+          <li class="project" id="project-glsc" data-reveal>
+            <figure class="media project-media">
+              <!-- Photo slot: replace this <svg> with <img src="img/glsc.jpg" alt="..."> -->
+              <svg class="drawing draw" viewBox="0 0 320 200" role="img" aria-label="Chart: mean attendance index from FY19 to FY25 for three recovery patterns. Recovered (60% of centers) returns to about 1.07 times its pre-pandemic baseline, still below (29%) levels off near 0.72, and grew (11%) reaches about 1.8">
+                <g class="d-label d-label--small"><text x="16" y="16">ATTENDANCE VS. FY17–19 BASELINE</text></g>
+                <path class="d-dash" d="M40 95H230"/>
+                <g class="d-label d-label--small"><text x="34" y="98" text-anchor="end">1.0</text></g>
+                <path class="d-line" pathLength="1" d="M40 93.3L71.7 117.1L103.3 109.7L135 64.9L166.7 44.7L198.3 36L230 33.9"/>
+                <path class="d-line d-line--faint" pathLength="1" d="M40 97.4L71.7 137L103.3 150.4L135 126L166.7 116.6L198.3 114.4L230 116.3"/>
+                <path class="d-accent" pathLength="1" d="M40 93.2L71.7 130.9L103.3 134.5L135 103.4L166.7 89.7L198.3 89.3L230 89.9"/>
+                <g class="d-dot"><circle cx="230" cy="89.9" r="2.5"/></g>
+                <g class="d-line-dot"><circle cx="230" cy="33.9" r="2.2"/><circle cx="230" cy="116.3" r="2.2"/></g>
+                <g class="d-label">
+                  <text x="238" y="37">GREW 11%</text>
+                  <text x="238" y="93" class="d-label--accent">RECOVERED 60%</text>
+                  <text x="238" y="120">STILL BELOW 29%</text>
+                </g>
+                <path class="d-scale" d="M40 178H230M40 174v8M71.7 176v4M103.3 174v8M135 176v4M166.7 174v8M198.3 176v4M230 174v8"/>
+                <g class="d-label d-label--small">
+                  <text x="40" y="194" text-anchor="middle">FY19</text>
+                  <text x="103.3" y="194" text-anchor="middle">FY21</text>
+                  <text x="166.7" y="194" text-anchor="middle">FY23</text>
+                  <text x="230" y="194" text-anchor="middle">FY25</text>
+                </g>
+              </svg>
+              <figcaption class="media-caption">Fig. 02 · Three recovery patterns</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-index" aria-hidden="true">02</p>
+              <h3 class="project-title">Science Center Recovery Analysis</h3>
+              <p class="project-sub">Data Mining · for Great Lakes Science Center · Nov – Dec 2026</p>
               <p>
-                A headless Raspberry Pi on my car's OBD-II port that requests live engine data from the ECU over CAN
-                (MCP2515 + Linux SocketCAN) about 8 times a second and logs one CSV per drive. Every decoded signal is checked
-                against a physical reference before a run is trusted, and a pandas pipeline, tested and deployed by GitHub
-                Actions, turns the logs into before/after comparisons for an engine repair.
+                Working as consultants to Great Lakes Science Center, our team linked nine years of industry survey data
+                (FY17–FY25, from Excel and PDF) into one panel of 402 science centers with fuzzy name matching, then asked how
+                attendance recovered after COVID. Clustering 145 centers' attendance curves with DTW k-means found three patterns:
+                recovered (60%), still below (29%), and grew (11%).
               </p>
-              <div class="card-actions">
-                <a class="arrow-link arrow-link--card" href="/carpi/">
+              <p>
+                LightGBM and random forest models, explained with SHAP and checked with 50-fold cross-validation, tested which
+                pre-pandemic traits predict each pattern, alongside association rules and FY26–FY28 attendance forecasts. I ran
+                the repository for the five-person team (pull-request reviews, 102 pytest tests) and built a four-page Streamlit
+                dashboard for GLSC.
+              </p>
+              <p class="project-note">The survey data is licensed to GLSC, so the dashboard runs privately.</p>
+              <ul class="tags" aria-label="Technologies used">
+                <li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>SHAP</li><li>Streamlit</li><li>pytest</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- 03 · CarPi -->
+          <li class="project" id="project-carpi" data-reveal>
+            <figure class="media project-media">
+              <!-- Photo slot: replace this <svg> with <img src="img/carpi.jpg" alt="..."> -->
+              <svg class="drawing draw" viewBox="0 0 320 200" role="img" aria-label="A CAN signal trace above a decoded frame: ID 7E8, bytes 04 41 0C 1A F8, where 1A F8 decodes to 1726 rpm">
+                <g class="d-label"><text x="16" y="22">CAN_H / CAN_L</text></g>
+                <path class="d-line" pathLength="1" d="M16 58H40V40H52V58H76V40H100V58H112V40H148V58H160V40H172V58H196V40H232V58H244V40H268V58H304"/>
+                <path class="d-line d-line--faint" pathLength="1" d="M16 66H40V84H52V66H76V84H100V66H112V84H148V66H160V84H172V66H196V84H232V66H244V84H268V66H304"/>
+                <path class="d-accent" pathLength="1" d="M196 40H232V58H244V40H268"/>
+                <path class="d-line d-dash" d="M16 102H304"/>
+                <g class="d-line">
+                  <rect x="16" y="116" width="44" height="26"/>
+                  <rect x="68" y="116" width="34" height="26"/>
+                  <rect x="106" y="116" width="34" height="26"/>
+                  <rect x="144" y="116" width="34" height="26"/>
+                </g>
+                <g class="d-box-accent">
+                  <rect x="182" y="116" width="34" height="26"/>
+                  <rect x="220" y="116" width="34" height="26"/>
+                </g>
+                <g class="d-label">
+                  <text x="38" y="133" text-anchor="middle">7E8</text>
+                  <text x="85" y="133" text-anchor="middle">04</text>
+                  <text x="123" y="133" text-anchor="middle">41</text>
+                  <text x="161" y="133" text-anchor="middle">0C</text>
+                  <text x="199" y="133" text-anchor="middle" class="d-label--accent">1A</text>
+                  <text x="237" y="133" text-anchor="middle" class="d-label--accent">F8</text>
+                  <text x="272" y="133">…</text>
+                  <text x="38" y="156" text-anchor="middle" class="d-label--small">id</text>
+                  <text x="85" y="156" text-anchor="middle" class="d-label--small">len</text>
+                  <text x="123" y="156" text-anchor="middle" class="d-label--small">mode</text>
+                  <text x="161" y="156" text-anchor="middle" class="d-label--small">pid</text>
+                </g>
+                <path class="d-accent" pathLength="1" d="M184 150V156H252V150"/>
+                <text class="d-label d-label--accent" x="218" y="180" text-anchor="middle">(256A + B) / 4 = 1726 rpm</text>
+              </svg>
+              <figcaption class="media-caption">Fig. 03 · PID 0C, engine speed</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-index" aria-hidden="true">03</p>
+              <h3 class="project-title">CarPi: CAN Bus Telemetry</h3>
+              <p class="project-sub">Personal project · Jul 2026 – present · <span class="badge">In progress</span></p>
+              <p>
+                A headless Raspberry Pi on my car's OBD-II port that asks the engine computer for 25 live values about 8 times a
+                second over CAN (MCP2515 + Linux SocketCAN, with a hand-written ISO-TP layer for multi-frame replies) and writes one
+                CSV per drive. It starts and stops logging with the engine and survives sudden power loss.
+              </p>
+              <p>
+                A Bluetooth LE phone app picks what to log, finished drives upload themselves, and GitHub Actions checks them and
+                republishes the live analyzer, with 180+ tests in CI. Across 28 drives the logs show a consistent +7.5–8.6% fuel
+                trim at idle, pointing to a vacuum leak to fix before the planned repair.
+              </p>
+              <div class="project-actions">
+                <a class="btn btn--dark" href="/carpi/">
                   Explore the static data
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg>
+                  <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
                 </a>
-                <a class="arrow-link arrow-link--ghost" href="https://carpi-analyzer.onrender.com/" target="_blank" rel="noopener" data-warm aria-describedby="carpi-analyzer-note">
-                  Live Data Sandbox
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"/></svg>
+                <a class="btn btn--outline" href="https://carpi-analyzer.onrender.com/" target="_blank" rel="noopener" data-warm aria-describedby="carpi-analyzer-note">
+                  Live data sandbox
+                  <svg class="icon icon--out" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg>
                   <span class="sr-only">(opens in a new tab)</span>
                 </a>
               </div>
-              <p class="card-note" id="carpi-analyzer-note">Free host · first load may take ~30s</p>
+              <p class="project-note" id="carpi-analyzer-note">Free host · first load may take ~30s</p>
               <ul class="tags" aria-label="Technologies used">
-                <li>Python</li><li>SocketCAN</li><li>Raspberry Pi</li><li>MCP2515</li><li>pandas</li><li>Linux</li>
+                <li>Python</li><li>SocketCAN</li><li>Raspberry Pi</li><li>Bluetooth LE</li><li>pandas</li><li>Dash</li><li>GitHub Actions</li>
               </ul>
             </div>
-            <figure class="card-thumb">
-              <svg viewBox="0 0 200 120" role="img" aria-label="A CAN signal trace above a decoded frame: ID 7E8, PID 0C, which decodes to 1726 rpm">
-                <text class="t-label" x="12" y="18">can_h</text>
-                <path class="t-accent" d="M12 44h14v-16h10v16h6v-16h18v16h8v-16h6v16h12v-16h14v16h10v-16h8v16h20v-16h10v16h30"/>
-                <path class="t-line" d="M12 56h176" stroke-dasharray="2 4"/>
-                <g class="t-label">
-                  <text x="12" y="78">id 7E8</text>
-                  <text x="64" y="78">04 41 0C 1A F8</text>
-                </g>
-                <text class="t-label t-label--accent" x="12" y="102">pid 0C → 1726 rpm</text>
-              </svg>
-            </figure>
           </li>
 
-          <li class="card card--project">
-            <div class="card-body">
-              <h3 class="card-title">QueryShield: Data Privacy Framework</h3>
-              <p class="card-sub">Big Data Analytics course</p>
+          <!-- 04 · Secure Gallery -->
+          <li class="project" id="project-secure-gallery" data-reveal>
+            <figure class="media project-media">
+              <!-- Photo slot: replace this <svg> with <img src="img/secure-gallery.jpg" alt="..."> -->
+              <svg class="drawing draw" viewBox="0 0 320 200" role="img" aria-label="Diagram: the browser reaches a Flask app inside a private Docker network; only the app reaches PostgreSQL, through a database role that can only select and insert">
+                <path class="d-dash" d="M92 40H308V164H92Z"/>
+                <g class="d-label d-label--small"><text x="100" y="55">PRIVATE DOCKER NETWORK</text></g>
+                <g class="d-line">
+                  <rect x="12" y="78" width="56" height="40"/>
+                  <rect x="110" y="78" width="70" height="40"/>
+                  <ellipse cx="262" cy="80" rx="30" ry="8"/>
+                  <path d="M232 80v36c0 4.4 13.4 8 30 8s30-3.6 30-8V80"/>
+                </g>
+                <path class="d-line" pathLength="1" d="M68 98H106M101 94l5 4-5 4"/>
+                <path class="d-accent" pathLength="1" d="M180 98H228M223 94l5 4-5 4"/>
+                <g class="d-label">
+                  <text x="40" y="102" text-anchor="middle">BROWSER</text>
+                  <text x="145" y="102" text-anchor="middle">FLASK</text>
+                  <text x="262" y="108" text-anchor="middle">POSTGRES</text>
+                  <text x="40" y="136" text-anchor="middle" class="d-label--small">3 roles</text>
+                </g>
+                <text class="d-label d-label--accent" x="200" y="146" text-anchor="middle">app role: SELECT + INSERT only</text>
+                <g class="d-label d-label--small"><text x="200" y="184" text-anchor="middle">audit log is append-only · no DB port on the host</text></g>
+              </svg>
+              <figcaption class="media-caption">Fig. 04 · Least-privilege trust boundary</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-index" aria-hidden="true">04</p>
+              <h3 class="project-title">Secure Gallery</h3>
+              <p class="project-sub">Secure Programming · Solo · Sep – Nov 2026</p>
               <p>
-                A privacy layer for analytical queries. Differential-privacy style noise and filtering limit how much sensitive
-                data reaches query results, and access-control rules are enforced on the output. The filtering logic is covered
-                by pytest suites that run in GitHub Actions on every push.
+                A role-based web app that tracks guests and employees moving through an art gallery's rooms, built solo for the
+                class's Build It, Break It, Fix It project. I started from a 12-threat model and turned it into code: Argon2id
+                password hashing, CSRF protection, login rate limits, parameterized queries, and an append-only audit log. The
+                database account the app uses can only read and insert, so even a SQL injection couldn't rewrite history; 130+
+                pytest tests check the security requirements.
+              </p>
+              <p>
+                In the Break It round I documented 13 flaws in another team's Node.js app, including missing CSRF protection,
+                stale sessions, and secrets baked into the Docker image.
               </p>
               <ul class="tags" aria-label="Technologies used">
-                <li>Python</li><li>SQL</li><li>pytest</li><li>GitHub Actions</li>
+                <li>Python</li><li>Flask</li><li>PostgreSQL</li><li>Docker</li><li>pytest</li><li>Threat modeling</li>
               </ul>
             </div>
-            <figure class="card-thumb">
-              <svg viewBox="0 0 200 120" role="img" aria-label="A shield with a keyhole standing in front of a SQL database">
-                <g class="t-line">
-                  <ellipse cx="86" cy="26" rx="42" ry="10"/>
-                  <path d="M44 26v64c0 5.5 18.8 10 42 10s42-4.5 42-10V26"/>
-                  <path d="M44 48c0 5.5 18.8 10 42 10s42-4.5 42-10"/>
-                  <path d="M44 70c0 5.5 18.8 10 42 10s42-4.5 42-10"/>
+          </li>
+
+          <!-- 05 · Greenhouse -->
+          <li class="project" id="project-greenhouse" data-reveal>
+            <figure class="media project-media">
+              <!-- Photo slot: replace this <svg> with <img src="img/greenhouse.jpg" alt="..."> -->
+              <svg class="drawing draw" viewBox="0 0 320 200" role="img" aria-label="Diagram: three Pico W sensor nodes send readings to a Flask ingestion API, which writes to MongoDB Atlas">
+                <g class="d-line">
+                  <rect x="16" y="24" width="70" height="34"/>
+                  <rect x="16" y="83" width="70" height="34"/>
+                  <rect x="16" y="142" width="70" height="34"/>
+                  <rect x="130" y="70" width="76" height="60"/>
+                  <path d="M140 84h56M140 94h56"/>
+                  <ellipse cx="272" cy="74" rx="30" ry="8"/>
+                  <path d="M242 74v52c0 4.4 13.4 8 30 8s30-3.6 30-8V74"/>
+                  <path d="M242 100c0 4.4 13.4 8 30 8s30-3.6 30-8"/>
                 </g>
-                <text class="t-label" x="66" y="73" text-anchor="middle">sql</text>
-                <path class="t-shield" d="M128 40l26 9v22c0 17-11 30-26 37-15-7-26-20-26-37V49Z"/>
-                <g class="t-dot">
-                  <circle cx="128" cy="67" r="5"/>
-                  <path d="M125.5 70h5l2 13h-9Z"/>
+                <g class="d-accent">
+                  <path pathLength="1" d="M86 41C110 41 106 92 130 92"/>
+                  <path pathLength="1" d="M86 100H130"/>
+                  <path pathLength="1" d="M86 159C110 159 106 108 130 108"/>
+                  <path pathLength="1" d="M206 100H242"/>
+                </g>
+                <g class="d-dot">
+                  <circle cx="130" cy="92" r="2.5"/><circle cx="130" cy="100" r="2.5"/><circle cx="130" cy="108" r="2.5"/><circle cx="242" cy="100" r="2.5"/>
+                </g>
+                <g class="d-label">
+                  <text x="51" y="45" text-anchor="middle">PICO W 01</text>
+                  <text x="51" y="104" text-anchor="middle">PICO W 02</text>
+                  <text x="51" y="163" text-anchor="middle">PICO W 03</text>
+                  <text x="168" y="118" text-anchor="middle">FLASK API</text>
+                  <text x="272" y="96" text-anchor="middle">ATLAS</text>
+                </g>
+                <g class="d-scale">
+                  <path d="M16 190H302M51 186v8M168 186v8M272 186v8"/>
                 </g>
               </svg>
+              <figcaption class="media-caption">Fig. 05 · Sense → ingest → store</figcaption>
             </figure>
-          </li>
-        </ul>
-      </section>
-
-      <section id="experience" class="section" aria-label="Work experience and education">
-        <div class="section-heading"><h2>Experience</h2></div>
-        <ol class="card-list">
-          <li class="card">
-            <p class="card-meta">May – Aug 2024</p>
-            <div class="card-body">
-              <h3 class="card-title">IT Support &amp; Infrastructure Intern <span class="card-at">· OneSparq</span></h3>
-              <p class="card-sub">Cleveland, OH · Invited to return</p>
+            <div class="project-body">
+              <p class="project-index" aria-hidden="true">05</p>
+              <h3 class="project-title">Greenhouse Monitoring System</h3>
+              <p class="project-sub">Scrum Master → project manager · Kent State Dept. of Agriculture · Jan 2026 – present</p>
               <p>
+                Live climate monitoring for Kent State's conservatory. As Scrum Master I led an eight-person team through sprints,
+                code review, and CI, and built the Flask ingestion API (token auth, server-side UTC timestamps, MongoDB Atlas)
+                along with Pico W firmware that buffers readings while the network is down. I'm now the project manager,
+                onboarding the year-two team.
+              </p>
+              <ul class="tags" aria-label="Technologies used">
+                <li>Python</li><li>MicroPython</li><li>Flask</li><li>MongoDB Atlas</li><li>Streamlit</li><li>Raspberry Pi Pico W</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="more" id="project-queryshield" data-reveal>
+          <p class="more-label">Also built</p>
+          <div class="more-row">
+            <h3 class="more-title">QueryShield: Data Privacy Framework</h3>
+            <p class="more-sub">Big Data Analytics</p>
+            <p class="more-desc">A privacy layer for analytical queries: k-anonymity and Laplace differential-privacy noise limit how much sensitive data reaches results, with pytest suites in GitHub Actions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="section section--white" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 class="section-label" id="experience-title">Experience</h2>
+
+        <ol class="timeline">
+          <li class="entry" data-reveal>
+            <p class="entry-date">May – Aug 2024</p>
+            <div class="entry-main">
+              <h3 class="entry-title">IT Support &amp; Infrastructure Intern <span class="entry-org">· OneSparq</span></h3>
+              <p class="entry-place">Cleveland, OH · Invited to return</p>
+              <p class="entry-desc">
                 Deployed and configured infrastructure for Cleveland Metropolitan School District, supporting hundreds of users
                 across school sites. Reproduced reported hardware, network, and software issues, isolated root causes, and wrote
                 the fixes into a shared knowledge base. Scheduled rollouts around class times to keep classroom downtime minimal.
@@ -219,12 +514,12 @@
             </div>
           </li>
 
-          <li class="card">
-            <p class="card-meta">2022 – Present</p>
-            <div class="card-body">
-              <h3 class="card-title">Warehouse &amp; Logistics Associate <span class="card-at">· Corrigan Moving Systems</span></h3>
-              <p class="card-sub">Northeast Ohio</p>
-              <p>
+          <li class="entry" data-reveal>
+            <p class="entry-date">2022 – Present</p>
+            <div class="entry-main">
+              <h3 class="entry-title">Warehouse &amp; Logistics Associate <span class="entry-org">· Corrigan Moving Systems</span></h3>
+              <p class="entry-place">Northeast Ohio</p>
+              <p class="entry-desc">
                 Intake, retrieval, and organization for a warehouse holding roughly 150,000 boxes across long-term client accounts,
                 plus hospital equipment logistics on strict schedules. Trusted with repeat high-value assignments for more than
                 four years.
@@ -235,25 +530,90 @@
             </div>
           </li>
 
-          <li class="card">
-            <p class="card-meta">2022 – Dec 2026</p>
-            <div class="card-body">
-              <h3 class="card-title">B.S. Computer Science <span class="card-at">· Kent State University</span></h3>
-              <p class="card-sub">Data Engineering concentration · Minor in Russian</p>
-              <p>
-                Coursework in Database Design, Software Engineering, Operating Systems, Data Structures, Algorithm Design &amp;
-                Analysis, Programming Patterns, and Big Data Analytics.
+          <li class="entry" data-reveal>
+            <p class="entry-date">2022 – Dec 2026</p>
+            <div class="entry-main">
+              <h3 class="entry-title">B.S. Computer Science <span class="entry-org">· Kent State University</span></h3>
+              <p class="entry-place">Data Engineering concentration · Minor in Russian</p>
+              <p class="entry-desc">
+                Five of the projects above started as coursework. The courses that matter most for the work I want are listed below,
+                with the project each one went into.
               </p>
             </div>
           </li>
         </ol>
 
-        <a class="arrow-link" href="resume.pdf" target="_blank" rel="noopener">
+        <div class="courses" data-reveal>
+          <h3 class="courses-label" id="coursework-title">Relevant coursework</h3>
+          <ul class="course-grid" aria-labelledby="coursework-title">
+            <li class="course">
+              <span class="course-name">Data Mining</span>
+              <a class="course-link" href="#project-glsc"><span class="sr-only">Applied in </span>Science Center Recovery Analysis</a>
+            </li>
+            <li class="course">
+              <span class="course-name">Senior Capstone</span>
+              <a class="course-link" href="#project-capstone"><span class="sr-only">Applied in </span>Tutoring Observation Platform</a>
+            </li>
+            <li class="course">
+              <span class="course-name">Secure Programming</span>
+              <a class="course-link" href="#project-secure-gallery"><span class="sr-only">Applied in </span>Secure Gallery</a>
+            </li>
+            <li class="course">
+              <span class="course-name">Software Engineering</span>
+              <a class="course-link" href="#project-greenhouse"><span class="sr-only">Applied in </span>Greenhouse Monitoring System</a>
+            </li>
+            <li class="course">
+              <span class="course-name">Big Data Analytics</span>
+              <a class="course-link" href="#project-queryshield"><span class="sr-only">Applied in </span>QueryShield</a>
+            </li>
+            <li class="course"><span class="course-name">Graph &amp; Social Network Analysis</span></li>
+            <li class="course"><span class="course-name">Design &amp; Analysis of Algorithms</span></li>
+            <li class="course"><span class="course-name">Database Systems</span></li>
+            <li class="course"><span class="course-name">Operating Systems</span></li>
+            <li class="course"><span class="course-name">Data Structures</span></li>
+            <li class="course"><span class="course-name">Programming Patterns</span></li>
+          </ul>
+        </div>
+
+        <a class="btn btn--dark section-cta" href="resume.pdf" target="_blank" rel="noopener">
           View full résumé
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          <span class="sr-only">(PDF, opens in a new tab)</span>
         </a>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Contact ============ -->
+  <footer class="footer" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="footer-title" id="contact-title" data-reveal>Let's talk.</h2>
+      <p class="footer-lead">
+        I'm open to entry-level computer science roles. If your team is hiring for anything close to the work on this page,
+        I'd like to hear about it.
+      </p>
+
+      <div class="interests" data-reveal>
+        <p class="interests-label" id="interests-title">Interested in</p>
+        <ul class="interest-list" aria-labelledby="interests-title">
+          <li>Software engineering</li>
+          <li>Data engineering and analytics</li>
+          <li>Embedded and IoT systems</li>
+          <li>Test automation and QA</li>
+          <li>Cloud and DevOps</li>
+          <li>Application security</li>
+        </ul>
+      </div>
+
+      <p class="footer-meta">Based in Cleveland, Ohio · Graduating December 2026</p>
+      <a class="footer-email" href="mailto:yu.m.sergeev@gmail.com">yu.m.sergeev@gmail.com</a>
+      <ul class="footer-links" aria-label="Links">
+        <li><a href="https://github.com/YurySergeev" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/sergeev-yury-maksimovich" target="_blank" rel="noreferrer noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span><span class="sr-only">(PDF, opens in a new tab)</span></a></li>
+      </ul>
+      <p class="footer-legal">© 2026 Yury Sergeev · Cleveland, Ohio</p>
+    </div>
+  </footer>
 </body>
 </html>

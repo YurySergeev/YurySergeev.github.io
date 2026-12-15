@@ -1,2 +1,4 @@
 # Local preview config for Claude Code; not part of the site
 .claude/
+# Design notes; kept out of the repo so GitHub Pages doesn't publish them
+docs/
