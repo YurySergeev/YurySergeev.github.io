@@ -337,6 +337,21 @@ img, svg { display: block; }
 .shifter[aria-pressed="false"] [data-gear="D"] { color: var(--gate-on); text-shadow: 0 0 6px var(--gate-glow); }
 .shifter[aria-pressed="true"] [data-gear="S"] { color: #ff2a45; text-shadow: 0 0 8px rgba(255, 42, 69, 0.85); }
 
+/* Until a visitor has shifted once, the S lamp breathes red to show the selector can be used.
+   It waits for the hero to settle, and stops for good after the first shift (see script.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .shifter.is-inviting[aria-pressed="false"] [data-gear="S"] { animation: gear-invite 3s ease-in-out 2s infinite; }
+  .shifter.is-inviting[aria-pressed="false"] .gear-gate { animation: gate-invite 3s ease-in-out 2s infinite; }
+}
+@keyframes gear-invite {
+  0%, 60%, 100% { color: var(--gate-off); text-shadow: none; }
+  28% { color: #ff2a45; text-shadow: 0 0 9px rgba(255, 42, 69, 0.9); }
+}
+@keyframes gate-invite {
+  0%, 60%, 100% { border-color: var(--gate-line); }
+  28% { border-color: rgba(255, 42, 69, 0.8); }
+}
+
 /* the selector itself */
 .lever {
   flex: none;
