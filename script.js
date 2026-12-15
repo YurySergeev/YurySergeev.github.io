@@ -124,8 +124,14 @@ const revSpecs = () => {
   });
 };
 
+// Until someone has shifted once (a saved mode), the S lamp pulses to invite a click
+let hasShifted = true;
+try { hasShifted = localStorage.getItem('mode') !== null; } catch (error) { /* storage blocked: skip the hint */ }
+shifter.classList.toggle('is-inviting', !hasShifted);
+
 let shiftTimer;
 const setMode = (sport) => {
+  shifter.classList.remove('is-inviting');           // the hint has done its job
   root.classList.add('mode-shifting');               // cross-fade colors for half a second
   clearTimeout(shiftTimer);
   shiftTimer = setTimeout(() => root.classList.remove('mode-shifting'), 600);
