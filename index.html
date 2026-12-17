@@ -353,18 +353,22 @@
               <h3 class="project-title">CarPi: CAN Bus Telemetry</h3>
               <p class="project-sub">Personal project · Jul 2026 – present · <span class="badge">In progress</span></p>
               <p>
-                A headless Raspberry Pi on my car's OBD-II port that asks the engine computer for 25 live values about 8 times a
+                A headless Raspberry Pi on my car's OBD-II port that asks the engine computer for 26 live values about 10 times a
                 second over CAN (MCP2515 + Linux SocketCAN, with a hand-written ISO-TP layer for multi-frame replies) and writes one
                 CSV per drive. It starts and stops logging with the engine and survives sudden power loss.
               </p>
               <p>
                 A Bluetooth LE phone app picks what to log, finished drives upload themselves, and GitHub Actions checks them and
-                republishes the live analyzer, with 180+ tests in CI. Across 28 drives the logs show a consistent +7.5–8.6% fuel
+                republishes the live analyzer, with 620+ tests in CI. Across 28 drives the logs show a consistent +7.5–8.6% fuel
                 trim at idle, pointing to a vacuum leak to fix before the planned repair.
               </p>
               <div class="project-actions">
                 <a class="btn btn--dark" href="/carpi/">
                   Explore the static data
+                  <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                </a>
+                <a class="btn btn--outline" href="/carpi/progress/">
+                  How it was built
                   <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
                 </a>
                 <a class="btn btn--outline" href="https://carpi-analyzer.onrender.com/" target="_blank" rel="noopener" data-warm aria-describedby="carpi-analyzer-note">
